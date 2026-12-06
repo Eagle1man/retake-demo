@@ -24,6 +24,25 @@
 6. Через минуту демо будет доступно по адресу:
    `https://<ваш-логин>.github.io/<имя-репозитория>/`
 
+## Раздел для LMS (drop-in)
+
+В папке `lms-dropin/` — готовая Blade-страница для Laravel/LMS (ИУБиП):
+
+- `resources/views/pages/retake-demo.blade.php` — страница на `<x-app-layout>` с Tailwind-классами LMS;
+- `routes-snippet.php`, `menu-snippet.md` — примеры маршрута и пункта меню;
+- `install.ps1` — копирование в проект;
+- `README.md` — установка за 5 минут, откат, замена mock-данных.
+
+Архив для передачи админу: `lms-dropin.zip`.
+
+## Дизайн
+
+Интерфейс повторяет Личный кабинет ИУБиП (https://lms.iubip.ru): шрифт Figtree, иконочная панель слева, верхняя строка, карточки `#3B82F6 / #0EA5E9 / #8B5CF6`, primary `#2563EB`. Токены и структура — в `DESIGN.md`.
+
 ## Примечание
 
 Это демо с мок-данными. Реальный сервис реализован на Laravel/Livewire (отдельный PR в LMS): запись, импорт `Orders.xlsx`, права ролей, хранение в БД. Публикация на production выполняется человеком.
+
+## Firecrawl
+
+В общем инструментарии отдела есть интеграция Firecrawl (снятие публичных страниц в markdown): `npm run crawl:probe`, `npm run crawl:scrape -- <url>`. Для авторизованных страниц LMS используется `puppeteer-core` с живой сессией — Firecrawl не проходит вход.

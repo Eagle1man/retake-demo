@@ -1271,6 +1271,20 @@
   // ---------- wiring ----------
   function bindEvents() {
     document.addEventListener('click', (e) => {
+      // Tour must be handled before role/nav buttons: #btnStartTour also carries data-role-btn.
+      const tourBtn = e.target.closest('#btnStartTour');
+      if (tourBtn) {
+        setRole('student');
+        startTour();
+        return;
+      }
+      const tourChip = e.target.closest('[data-tour]');
+      if (tourChip) {
+        const step = tourChip.getAttribute('data-tour');
+        if (step) runTourStep(step);
+        return;
+      }
+
       const roleBtn = e.target.closest('[data-role-btn]');
       if (roleBtn) {
         const role = roleBtn.getAttribute('data-role-btn');
@@ -1304,17 +1318,6 @@
         return;
       }
 
-      const tourBtn = e.target.closest('#btnStartTour');
-      if (tourBtn) {
-        startTour();
-        return;
-      }
-      const tourChip = e.target.closest('[data-tour]');
-      if (tourChip) {
-        const step = tourChip.getAttribute('data-tour');
-        if (step) runTourStep(step);
-        return;
-      }
     });
 
     document.addEventListener('change', (e) => {

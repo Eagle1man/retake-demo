@@ -234,7 +234,7 @@
       + '<div class="demo-progress__bar" aria-hidden="true" style="height:6px;background:#e5e9f2;border-radius:999px;overflow:hidden;min-width:120px;">'
       +   '<div class="demo-progress__fill" style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#2f7d4f,#55b37a);border-radius:999px;transition:width .25s ease;"></div>'
       + '</div>';
-    el.setAttribute('aria-label', 'Прогресс демо: ' + done + ' из ' + total);
+    el.setAttribute('aria-label', 'Прогресс демонстрации: ' + done + ' из ' + total);
   }
 
   // ---------- confetti ----------
@@ -279,25 +279,25 @@
       role: 'student',
       screen: 'student-debts',
       target: '#screen-student-debts .screen__header',
-      message: 'Шаг 1: студент выбирает дисциплину и записывается на свободный слот.',
+      message: 'Этап 1. Студент выбирает дисциплину и записывается на свободный слот.',
     },
     payment: {
       role: 'student',
       screen: 'student-payment',
       target: '#paymentCard',
-      message: 'Шаг 2: студент оплачивает по ссылке/QR и ждёт подтверждения.',
+      message: 'Этап 2. Студент оплачивает пересдачу по ссылке или QR-коду.',
     },
     import: {
       role: 'manager',
       screen: 'manager-import',
       target: '#btnImportDemo',
-      message: 'Шаг 3: менеджер загружает выгрузку и подтверждает оплату.',
+      message: 'Этап 3. Менеджер загружает банковскую выгрузку и подтверждает оплату.',
     },
     result: {
       role: 'teacher',
       screen: 'teacher-grades',
       target: '#teacherGrades',
-      message: 'Шаг 4: преподаватель выставляет оценку, менеджер утверждает результат.',
+      message: 'Этап 4. Преподаватель выставляет оценку, менеджер утверждает результат.',
     },
   };
 
@@ -624,7 +624,7 @@
           </div>
 
           <div style="font-size:12px;color:#6b7280;background:#f8fafc;border:1px solid #edf0f5;border-radius:10px;padding:10px 12px;">
-            Демо: оплата не списывается. Подтверждение выполняет менеджер после импорта банковской выгрузки или вручную.
+            В демонстрационном режиме оплата не списывается. Подтверждение выполняет менеджер после импорта банковской выгрузки или вручную.
           </div>
         </div>
 
@@ -680,7 +680,7 @@
           ${rects}
         </svg>
         <div style="text-align:center;">
-          <div style="font-size:11px;color:#6b7280;letter-spacing:.04em;">QR (демо)</div>
+          <div style="font-size:11px;color:#6b7280;letter-spacing:.04em;">QR</div>
           <div style="font-family:ui-monospace,SFMono-Regular,monospace;font-weight:700;font-size:14px;color:#182033;margin-top:2px;">${esc(ref)}</div>
           <div style="font-size:13px;color:#1f7a45;font-weight:700;margin-top:2px;">${esc(amount)}</div>
         </div>
@@ -925,7 +925,7 @@
           <input id="newSlotGroup" type="text" value="${esc(state.currentStudent.group || 'ИД-31')}" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #d7deea;border-radius:10px;" />
         </label>
       </div>
-      <div style="margin-top:10px;font-size:12px;color:#6b7280;">Демо: слот добавляется в локальное состояние на странице.</div>
+      <div style="margin-top:10px;font-size:12px;color:#6b7280;">Слот добавляется в локальное состояние страницы.</div>
     `;
     const footer = `
       <button type="button" class="btn" data-action="modal-cancel" style="background:#fff;border:1px solid #d7deea;color:#24324a;padding:10px 14px;border-radius:10px;">Отмена</button>
@@ -956,7 +956,7 @@
       status: 'published', ctsId
     });
     closeModal();
-    showToast('Слот создан и опубликован (демо).', 'success');
+    showToast('Слот создан и опубликован (демонстрационный режим).', 'success');
     render();
   }
 
@@ -1006,7 +1006,7 @@
     const applied = state.importApplied;
     const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
     setText('#importFileName', 'Orders_2026-04-06_demo.xlsx');
-    setText('#importStatus', applied ? 'Импорт выполнен (демо)' : 'Ожидает загрузки');
+    setText('#importStatus', applied ? 'Импорт выполнен (демонстрационный режим)' : 'Ожидает загрузки');
     setText('#importMatched', String(matched));
     setText('#importProblems', String(problems));
 
@@ -1054,7 +1054,7 @@
     // mark matched rows note
     state.importRows.forEach(r => {
       if (r.matchResult === 'matched') {
-        r.note = (r.note ? r.note + ' ' : '') + '[Применено в демо]';
+        r.note = (r.note ? r.note + ' ' : '') + '[Применено]';
         r.applied = true;
       }
     });
@@ -1104,7 +1104,7 @@
               <button type="button" class="btn btn--primary" data-action="approve-result" data-booking-id="${esc(b.id)}" ${!isSubmitted ? 'disabled' : ''} style="padding:7px 10px;border-radius:8px;font-size:12px;${!isSubmitted?'opacity:.55;cursor:not-allowed;':''}">Утвердить</button>
               <button type="button" class="btn" data-action="return-result" data-booking-id="${esc(b.id)}" ${!isSubmitted ? 'disabled' : ''} style="background:#fff;border:1px solid #f2df9a;color:#9a6700;padding:7px 10px;border-radius:8px;font-size:12px;${!isSubmitted?'opacity:.55;cursor:not-allowed;':''}">Вернуть</button>
             </div>
-            ${isApproved ? '<div style="font-size:12px;color:#1f7a45;margin-top:6px;">Долг закрыт (демо).</div>' : ''}
+            ${isApproved ? '<div style="font-size:12px;color:#1f7a45;margin-top:6px;">Долг закрыт (демонстрационный режим).</div>' : ''}
           </td>
         </tr>`;
     }).join('') || `<tr><td colspan="8" style="padding:18px;color:#6b7280;">Пока нет отправленных результатов. Преподаватель должен сохранить и отправить оценку.</td></tr>`;
@@ -1189,12 +1189,12 @@
   function confirmPayment(bookingId) {
     const b = getBooking(bookingId);
     if (!b) return;
-    if (!isPendingPayment(b)) { showToast('��� ������ �� ������� ������������� ������.', 'error'); return; }
+    if (!isPendingPayment(b)) { showToast('Эта запись не ожидает подтверждения оплаты.', 'error'); return; }
     b.bookingStatus = 'confirmed';
     b.orderStatus = 'paid_confirmed';
     b.paidAt = fmtDateTime(new Date());
     if (!b.resultStatus) b.resultStatus = 'awaiting_grade';
-    showToast(`������ �� ${b.paymentRef} ������������.`, 'success');
+    showToast(`Оплата по ${b.paymentRef} подтверждена.`, 'success');
     persistState();
     render();
   }
@@ -1203,7 +1203,7 @@
     const b = getBooking(bookingId);
     if (!b) return;
     if (!isPaidConfirmed(b)) { showToast('Оценку можно выставить только для подтверждённой оплаты.', 'error'); return; }
-    if (b.resultStatus === 'submitted' || b.resultStatus === 'approved') { showToast('Результат уже отправлен/утверждён и не может быть изменён.', 'error'); return; }
+    if (b.resultStatus === 'submitted' || b.resultStatus === 'approved') { showToast('Результат уже отправлен или утверждён и не может быть изменён.', 'error'); return; }
     const sel = $(`#grade-${CSS.escape(String(bookingId))}`);
     const val = sel ? sel.value : '';
     if (!val) { showToast('Выберите оценку перед сохранением.', 'error'); return; }
@@ -1218,17 +1218,13 @@
   function submitGrade(bookingId) {
     const b = getBooking(bookingId);
     if (!b) return;
-    if (!isPaidConfirmed(b)) { showToast('������ ���������: ������ �� ������������.', 'error'); return; }
-    if (!b.grade) { showToast('������� �������� � ��������� ������.', 'error'); return; }
-    if (b.resultStatus !== 'draft' && b.resultStatus !== 'returned') {
-      // allow returned->submit only after it becomes draft again; but simpler: require draft
-      if (b.resultStatus !== 'draft') { showToast('��������� ����� ������ �������� � �������.', 'error'); return; }
-    }
-    if (b.resultStatus !== 'draft') { showToast('��������� ����� ������ �������� � �������.', 'error'); return; }
+    if (!isPaidConfirmed(b)) { showToast('Отправка невозможна: оплата не подтверждена.', 'error'); return; }
+    if (!b.grade) { showToast('Укажите оценку в ведомости.', 'error'); return; }
+    if (b.resultStatus !== 'draft') { showToast('Отправить можно только черновик результата.', 'error'); return; }
     b.resultStatus = 'submitted';
     b.submittedAt = fmtDateTime(new Date());
     delete b.returnReason;
-    showToast('��������� ��������� ���������.', 'success');
+    showToast('Результат отправлен менеджеру.', 'success');
     persistState();
     render();
   }
@@ -1236,7 +1232,7 @@
   function approveResult(bookingId) {
     const b = getBooking(bookingId);
     if (!b) return;
-    if (b.resultStatus !== 'submitted') { showToast('��������� ����� ������ ������������ ���������.', 'error'); return; }
+    if (b.resultStatus !== 'submitted') { showToast('Утвердить можно только отправленный результат.', 'error'); return; }
     b.resultStatus = 'approved';
     b.approvedAt = fmtDateTime(new Date());
     b.bookingStatus = 'confirmed';
@@ -1433,7 +1429,7 @@
   function render() {
     // always keep teacher label fresh
     const tLabel = $('#teacherTodayLabel');
-    if (tLabel) tLabel.textContent = 'Демо-день';
+    if (tLabel) tLabel.textContent = 'Демонстрационный день';
     renderStudentDebts();
     renderStudentPayment();
     renderTeacherSlots();

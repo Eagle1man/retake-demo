@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Демо-версия сервиса пересдач: запись на слот, оплата, подтверждение из банковской выгрузки, выставление оценки.">
-  <title>Сервис пересдач — демо</title>
+  <meta name="description" content="Демонстрационная версия раздела пересдач: запись на слот, оплата, подтверждение по банковской выгрузке, выставление и утверждение оценки.">
+  <title>Сервис пересдач — демонстрационная версия</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@
       </nav>
 
       <div class="lms-rail__footer">
-        <span class="lms-rail__badge">демо</span>
+        <span class="lms-rail__badge">демонстрация</span>
       </div>
     </aside>
     <div class="lms-rail-overlay" id="railOverlay" aria-hidden="true"></div>
@@ -91,7 +91,7 @@
         </button>
         <div class="lms-topbar__brand">
           <span class="lms-topbar__brand-name">Сервис пересдач</span>
-          <span class="lms-topbar__brand-tag">демо-версия</span>
+          <span class="lms-topbar__brand-tag">демонстрационная версия</span>
         </div>
         <div class="lms-topbar__actions">
           <span class="lms-topbar__icon-btn" aria-hidden="true" title="Уведомления">
@@ -145,35 +145,35 @@
           </div>
         </div>
 
-        <section class="demo-banner card" id="demoHero" aria-label="Презентация сервиса пересдач">
+        <section class="demo-banner card" id="demoHero" aria-label="Сведения о разделе пересдач">
           <div class="demo-banner__main">
-            <p class="demo-banner__eyebrow">Демо-версия для заказчика</p>
-            <h2 class="demo-banner__title">Пересдачи без хаоса</h2>
-            <p class="demo-banner__lead">Единый сценарий для студента, преподавателя и менеджера: запись на слот → оплата 500 ₽ по персональной ссылке → подтверждение из выгрузки → оценка и фиксация результата.</p>
+            <p class="demo-banner__eyebrow">Демонстрационная версия</p>
+            <h2 class="demo-banner__title">Сервис пересдач</h2>
+            <p class="demo-banner__lead">Раздел обеспечивает запись студента на пересдачу, оплату по персональной ссылке, подтверждение платежа по банковской выгрузке, выставление оценки преподавателем и её утверждение менеджером.</p>
             <div class="demo-banner__actions">
               <button type="button" class="btn btn--primary" id="btnStartTour" data-role-btn="student">
                 <span class="btn__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l14 9-14 9V3Z"/></svg>
                 </span>
-                Начать демо
+                Перейти к разделу
               </button>
               <span class="demo-banner__note">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                Это демо с мок-данными
+                Демонстрационные данные
               </span>
               <a class="demo-banner__link" href="https://github.com/Eagle1man/retake-demo" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
-                GitHub-репозиторий
+                Репозиторий проекта
               </a>
             </div>
           </div>
-          <div class="demo-banner__tour" aria-label="Показать за 60 секунд">
-            <span class="demo-banner__tour-label">Показать за 60 секунд:</span>
+          <div class="demo-banner__tour" aria-label="Разделы демонстрации">
+            <span class="demo-banner__tour-label">Разделы:</span>
             <div class="demo-banner__tour-chips">
-              <button type="button" class="btn btn--chip" data-tour="student">1. Запись 24 ч</button>
-              <button type="button" class="btn btn--chip" data-tour="payment">2. Оплата 500 ₽</button>
-              <button type="button" class="btn btn--chip" data-tour="import">3. Сверка выгрузки</button>
-              <button type="button" class="btn btn--chip" data-tour="result">4. Оценка и результат</button>
+              <button type="button" class="btn btn--chip" data-tour="student">Запись</button>
+              <button type="button" class="btn btn--chip" data-tour="payment">Оплата</button>
+              <button type="button" class="btn btn--chip" data-tour="import">Сверка выгрузки</button>
+              <button type="button" class="btn btn--chip" data-tour="result">Результаты</button>
             </div>
           </div>
         </section>
@@ -266,7 +266,7 @@
               <div class="card__header">
                 <div>
                   <h2 class="card__title">Как это работает</h2>
-                  <p class="card__subtitle">Пояснение для демо-сценария.</p>
+                  <p class="card__subtitle">Пояснение к демонстрационному сценарию.</p>
                 </div>
               </div>
               <div class="card__body">
@@ -497,7 +497,7 @@
                     <span class="btn__icon" aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2h16v-2"/></svg>
                     </span>
-                    Загрузить выгрузку (демо)
+                    Загрузить демонстрационную выгрузку
                   </button>
                 </div>
               </div>
@@ -554,7 +554,7 @@
             <div class="screen__meta">
               <span class="meta-pill">
                 <span class="meta-pill__label">Обновление</span>
-                <span class="meta-pill__value">в реальном времени (демо)</span>
+                <span class="meta-pill__value">демонстрационный режим</span>
               </span>
             </div>
           </div>
@@ -598,8 +598,8 @@
 
       <footer class="footer">
         <div class="footer__left">
-          <p class="footer__brand">Сервис пересдач · демо-версия</p>
-          <p class="footer__note">Статический макет для GitHub Pages. Данные и действия — демонстрационные, без реального бэкенда.</p>
+          <p class="footer__brand">Сервис пересдач · демонстрационная версия</p>
+          <p class="footer__note">Статическая демонстрация интерфейса. Данные и действия являются демонстрационными и не связаны с информационными системами.</p>
         </div>
         <div class="footer__right">
           <p class="footer__note">

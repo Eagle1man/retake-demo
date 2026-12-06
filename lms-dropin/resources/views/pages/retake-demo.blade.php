@@ -84,7 +84,7 @@
             <button type="button" x-on:click="tab = 'manager'"
                     x-bind:class="tab === 'manager' ? 'bg-blue-500 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'"
                     class="rounded px-3 py-1 text-sm font-medium border border-slate-400/20">Менеджер</button>
-            <span class="ml-auto inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">Демо-данные</span>
+            <span class="ml-auto inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">Демонстрационные данные</span>
         </div>
 
         {{-- ================= СТУДЕНТ ================= --}}

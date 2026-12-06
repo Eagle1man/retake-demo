@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -23,6 +23,7 @@
           <p class="topbar__sub">Учебный центр · запись, оплата, результат</p>
         </div>
         <span class="badge badge--demo" title="Статическая демо-версия для GitHub Pages">Демо-версия</span>
+        <div id="demoProgress" class="demo-progress" aria-live="polite"></div>
       </div>
 
       <div class="topbar__controls">
@@ -153,6 +154,70 @@
       </aside>
 
       <main class="main" id="mainContent">
+        <!-- HERO / DEMO INTRO -->
+        <section class="hero card" id="demoHero" aria-label="Презентация сервиса пересдач" style="margin-bottom:20px;padding:28px 28px 24px;background:linear-gradient(135deg,#f5f9ff 0%,#eef4ff 45%,#f7fbf7 100%);border:1px solid #dbe7ff;overflow:hidden;">
+          <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:space-between;">
+            <div style="flex:1 1 320px;min-width:280px;max-width:760px;">
+              <p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2457c5;">Демо-версия для заказчика</p>
+              <h2 style="margin:0 0 12px;font-size:34px;line-height:1.15;font-weight:800;color:#14233b;letter-spacing:-.02em;">Пересдачи без хаоса</h2>
+              <p style="margin:0 0 18px;font-size:16px;line-height:1.6;color:#44556f;max-width:700px;">Единый сценарий для студента, преподавателя и менеджера: запись на слот → оплата 500 ₽ по персональной ссылке → подтверждение из выгрузки → оценка и фиксация результата.</p>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;">
+                <button type="button" class="btn btn--primary" id="btnStartTour" data-role-btn="student" style="padding:11px 18px;border-radius:12px;font-weight:700;">
+                  <span class="btn__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l14 9-14 9V3Z"/></svg>
+                  </span>
+                  Начать демо
+                </button>
+                <span style="display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:#fff8e6;border:1px solid #f2df9a;color:#7a5a00;font-size:13px;font-weight:600;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Это демо с мок-данными
+                </span>
+                <a href="https://github.com/Eagle1man/retake-demo" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:#ffffff;border:1px solid #d7deea;color:#1f3b5c;font-size:13px;font-weight:600;text-decoration:none;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+                  GitHub-репозиторий
+                </a>
+              </div>
+
+              <div class="hero__tour" aria-label="Показать за 60 секунд" style="padding:14px 16px;background:rgba(255,255,255,.72);border:1px solid #dbe5f3;border-radius:14px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;">
+                  <span style="font-size:13px;font-weight:700;color:#334155;white-space:nowrap;">Показать за 60 секунд:</span>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="btn btn--chip" data-tour="student" style="padding:8px 12px;border-radius:999px;border:1px solid #cfe0ff;background:#eef4ff;color:#2457c5;font-size:13px;font-weight:600;cursor:pointer;">1. Запись 24 ч</button>
+                    <button type="button" class="btn btn--chip" data-tour="payment" style="padding:8px 12px;border-radius:999px;border:1px solid #dbe5f3;background:#ffffff;color:#334155;font-size:13px;font-weight:600;cursor:pointer;">2. Оплата 500 ₽</button>
+                    <button type="button" class="btn btn--chip" data-tour="import" style="padding:8px 12px;border-radius:999px;border:1px solid #dbe5f3;background:#ffffff;color:#334155;font-size:13px;font-weight:600;cursor:pointer;">3. Сверка выгрузки</button>
+                    <button type="button" class="btn btn--chip" data-tour="result" style="padding:8px 12px;border-radius:999px;border:1px solid #dbe5f3;background:#ffffff;color:#334155;font-size:13px;font-weight:600;cursor:pointer;">4. Оценка и результат</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="flex:1 1 280px;min-width:260px;max-width:420px;display:grid;gap:12px;">
+              <div style="background:#ffffff;border:1px solid #dbe5f3;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 14px rgba(20,35,59,.04);">
+                <div style="width:34px;height:34px;border-radius:10px;background:#eef4ff;color:#2457c5;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto;">1</div>
+                <div>
+                  <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#14233b;">Запись 24 ч</p>
+                  <p style="margin:0;font-size:13px;line-height:1.5;color:#5b6b80;">Студент выбирает дисциплину и свободный слот. Бронь держится 24 часа.</p>
+                </div>
+              </div>
+              <div style="background:#ffffff;border:1px solid #dbe5f3;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 14px rgba(20,35,59,.04);">
+                <div style="width:34px;height:34px;border-radius:10px;background:#fff8e6;color:#9a6700;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto;">2</div>
+                <div>
+                  <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#14233b;">Оплата по booking</p>
+                  <p style="margin:0;font-size:13px;line-height:1.5;color:#5b6b80;">Персональная ссылка/QR на 500 ₽. Подтверждение — по банковской выгрузке.</p>
+                </div>
+              </div>
+              <div style="background:#ffffff;border:1px solid #dbe5f3;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 14px rgba(20,35,59,.04);">
+                <div style="width:34px;height:34px;border-radius:10px;background:#e8f7ee;color:#1f7a45;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto;">3</div>
+                <div>
+                  <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#14233b;">Оценка и утверждение</p>
+                  <p style="margin:0;font-size:13px;line-height:1.5;color:#5b6b80;">Преподаватель ставит оценку после подтверждённой оплаты, менеджер фиксирует итог.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- STUDENT: DEBTS -->
         <section class="screen is-active" data-screen="student-debts" id="screen-student-debts">
           <div class="screen__header">

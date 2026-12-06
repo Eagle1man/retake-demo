@@ -170,6 +170,183 @@
     return badge(bookingStatusLabel(b.bookingStatus), statusTone(b.bookingStatus));
   }
 
+  // ---------- demo persistence & progress ----------
+  const STORAGE_KEY = 'retake-demo-state-v1';
+
+  function loadPersistedState() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function persistState() {
+    try {
+      const snapshot = {
+        role: state.role,
+        screen: state.screen,
+        selectedDebtId: state.selectedDebtId,
+        selectedTeacherId: state.selectedTeacherId,
+        selectedTeacherSlotId: state.selectedTeacherSlotId,
+        selectedBookingId: state.selectedBookingId,
+        debts: state.debts,
+        schedules: state.schedules,
+        bookings: state.bookings,
+        importRows: state.importRows,
+        importApplied: state.importApplied,
+        nextRefSeq: state.nextRefSeq,
+        nextBookingSeq: state.nextBookingSeq,
+        nextSlotSeq: state.nextSlotSeq,
+      };
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+    } catch (e) {
+      // ignore quota/private mode
+    }
+  }
+
+  function demoProgressSteps() {
+    const hasBooking = state.bookings.some((b) => b && b.student && String(b.student.id) === String(state.currentStudent.id));
+    const hasPaid = state.bookings.some((b) => b && b.student && String(b.student.id) === String(state.currentStudent.id) && (isPaidConfirmed(b) || b.paidAt));
+    const hasSubmitted = state.bookings.some((b) => b && (b.resultStatus === 'submitted' || b.resultStatus === 'approved'));
+    const hasApproved = state.bookings.some((b) => b && b.resultStatus === 'approved');
+    return [
+      { key: 'booking', label: 'Запись создана', done: hasBooking },
+      { key: 'payment', label: 'Оплата подтверждена', done: hasPaid },
+      { key: 'grade', label: 'Оценка отправлена', done: hasSubmitted },
+      { key: 'approved', label: 'Результат утверждён', done: hasApproved },
+    ];
+  }
+
+  function renderDemoProgress() {
+    const el = document.getElementById('demoProgress');
+    if (!el) return;
+    const steps = demoProgressSteps();
+    const done = steps.filter((s) => s.done).length;
+    const total = steps.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    el.innerHTML = ''
+      + '<div class="demo-progress__label" style="font-size:12px;font-weight:600;margin-bottom:4px;white-space:nowrap;">Шагов пройдено: ' + done + '/' + total + '</div>'
+      + '<div class="demo-progress__bar" aria-hidden="true" style="height:6px;background:#e5e9f2;border-radius:999px;overflow:hidden;min-width:120px;">'
+      +   '<div class="demo-progress__fill" style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#2f7d4f,#55b37a);border-radius:999px;transition:width .25s ease;"></div>'
+      + '</div>';
+    el.setAttribute('aria-label', 'Прогресс демо: ' + done + ' из ' + total);
+  }
+
+  // ---------- confetti ----------
+  function launchConfetti() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    } catch (e) {
+      // if matchMedia fails, proceed with effect
+    }
+    const container = document.createElement('div');
+    container.className = 'demo-confetti';
+    container.setAttribute('aria-hidden', 'true');
+    container.style.cssText = 'position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999;';
+    const colors = ['#f59e0b','#10b981','#3b82f6','#ef4444','#8b5cf6','#f97316','#22c55e'];
+    const pieces = 36;
+    for (let i = 0; i < pieces; i++) {
+      const p = document.createElement('span');
+      const size = 6 + Math.floor(Math.random() * 8);
+      const left = Math.random() * 100;
+      const dur = 900 + Math.floor(Math.random() * 700);
+      const delay = Math.floor(Math.random() * 200);
+      const rot = Math.floor(Math.random() * 360);
+      const drift = (Math.random() * 2 - 1) * 80;
+      p.style.cssText = 'position:absolute;top:-12px;left:' + left + 'vw;width:' + size + 'px;height:' + (size * 0.6).toFixed(0) + 'px;'
+        + 'background:' + colors[i % colors.length] + ';border-radius:2px;opacity:0.95;'
+        + 'transform:translate3d(0,0,0) rotate(' + rot + 'deg);'
+        + 'transition:transform ' + dur + 'ms ease-out, opacity ' + dur + 'ms ease-out;';
+      container.appendChild(p);
+      requestAnimationFrame(() => {
+        p.style.transform = 'translate3d(' + drift + 'px,' + (window.innerHeight + 40) + 'px,0) rotate(' + (rot + 260) + 'deg)';
+        p.style.opacity = '0.15';
+      });
+      p.style.transitionDelay = delay + 'ms';
+    }
+    document.body.appendChild(container);
+    setTimeout(() => { container.remove(); }, 1800);
+  }
+
+  // ---------- tour ----------
+  const TOUR_STEPS = {
+    student: {
+      role: 'student',
+      screen: 'student-debts',
+      target: '#screen-student-debts .screen__header',
+      message: 'Шаг 1: студент выбирает дисциплину и записывается на свободный слот.',
+    },
+    payment: {
+      role: 'student',
+      screen: 'student-payment',
+      target: '#paymentCard',
+      message: 'Шаг 2: студент оплачивает по ссылке/QR и ждёт подтверждения.',
+    },
+    import: {
+      role: 'manager',
+      screen: 'manager-import',
+      target: '#btnImportDemo',
+      message: 'Шаг 3: менеджер загружает выгрузку и подтверждает оплату.',
+    },
+    result: {
+      role: 'teacher',
+      screen: 'teacher-grades',
+      target: '#teacherGrades',
+      message: 'Шаг 4: преподаватель выставляет оценку, менеджер утверждает результат.',
+    },
+  };
+
+  let tourTimer = null;
+  function clearTourHighlight() {
+    document.querySelectorAll('.tour-highlight').forEach((el) => {
+      el.classList.remove('tour-highlight');
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+      el.style.boxShadow = '';
+      el.style.transition = '';
+      el.style.borderRadius = '';
+    });
+  }
+
+  function runTourStep(stepKey) {
+    const step = TOUR_STEPS[stepKey];
+    if (!step) return;
+    setRole(step.role, { screen: step.screen });
+    clearTimeout(tourTimer);
+    clearTourHighlight();
+    const target = document.querySelector(step.target);
+    if (target) {
+      target.classList.add('tour-highlight');
+      target.style.transition = 'box-shadow .2s ease, outline-color .2s ease';
+      target.style.outline = '3px solid #3b82f6';
+      target.style.outlineOffset = '4px';
+      target.style.boxShadow = '0 0 0 6px rgba(59,130,246,0.15)';
+      target.style.borderRadius = target.style.borderRadius || '12px';
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* noop */ }
+    }
+    showToast(step.message, 'info');
+    tourTimer = setTimeout(() => { clearTourHighlight(); }, 2600);
+  }
+
+  function startTour() {
+    const sequence = ['student', 'payment', 'import', 'result'];
+    let i = 0;
+    const next = () => {
+      runTourStep(sequence[i]);
+      i += 1;
+      if (i < sequence.length) {
+        tourTimer = setTimeout(next, 3000);
+      }
+    };
+    clearTimeout(tourTimer);
+    next();
+  }
+
   // ---------- toast ----------
   let toastTimer = null;
   function showToast(message, tone = 'info') {
@@ -992,6 +1169,7 @@
     state.bookings.push(booking);
     state.selectedBookingId = booking.id;
     showToast(`Запись создана. Номер заказа: ${ref}. Оплатите до ${booking.deadline}.`, 'success');
+    persistState();
     setScreen('student-payment');
   }
 
@@ -1011,12 +1189,13 @@
   function confirmPayment(bookingId) {
     const b = getBooking(bookingId);
     if (!b) return;
-    if (!isPendingPayment(b)) { showToast('Эта запись не ожидает подтверждения оплаты.', 'error'); return; }
+    if (!isPendingPayment(b)) { showToast('��� ������ �� ������� ������������� ������.', 'error'); return; }
     b.bookingStatus = 'confirmed';
     b.orderStatus = 'paid_confirmed';
     b.paidAt = fmtDateTime(new Date());
     if (!b.resultStatus) b.resultStatus = 'awaiting_grade';
-    showToast(`Оплата по ${b.paymentRef} подтверждена.`, 'success');
+    showToast(`������ �� ${b.paymentRef} ������������.`, 'success');
+    persistState();
     render();
   }
 
@@ -1039,24 +1218,25 @@
   function submitGrade(bookingId) {
     const b = getBooking(bookingId);
     if (!b) return;
-    if (!isPaidConfirmed(b)) { showToast('Нельзя отправить: оплата не подтверждена.', 'error'); return; }
-    if (!b.grade) { showToast('Сначала выберите и сохраните оценку.', 'error'); return; }
+    if (!isPaidConfirmed(b)) { showToast('������ ���������: ������ �� ������������.', 'error'); return; }
+    if (!b.grade) { showToast('������� �������� � ��������� ������.', 'error'); return; }
     if (b.resultStatus !== 'draft' && b.resultStatus !== 'returned') {
       // allow returned->submit only after it becomes draft again; but simpler: require draft
-      if (b.resultStatus !== 'draft') { showToast('Отправить можно только черновик с оценкой.', 'error'); return; }
+      if (b.resultStatus !== 'draft') { showToast('��������� ����� ������ �������� � �������.', 'error'); return; }
     }
-    if (b.resultStatus !== 'draft') { showToast('Отправить можно только черновик с оценкой.', 'error'); return; }
+    if (b.resultStatus !== 'draft') { showToast('��������� ����� ������ �������� � �������.', 'error'); return; }
     b.resultStatus = 'submitted';
     b.submittedAt = fmtDateTime(new Date());
     delete b.returnReason;
-    showToast('Результат отправлен менеджеру.', 'success');
+    showToast('��������� ��������� ���������.', 'success');
+    persistState();
     render();
   }
 
   function approveResult(bookingId) {
     const b = getBooking(bookingId);
     if (!b) return;
-    if (b.resultStatus !== 'submitted') { showToast('Утвердить можно только отправленный результат.', 'error'); return; }
+    if (b.resultStatus !== 'submitted') { showToast('��������� ����� ������ ������������ ���������.', 'error'); return; }
     b.resultStatus = 'approved';
     b.approvedAt = fmtDateTime(new Date());
     b.bookingStatus = 'confirmed';
@@ -1068,7 +1248,9 @@
       debt.closedByBooking = b.id;
       debt.finalGrade = b.grade;
     }
-    showToast('Результат утверждён. Долг закрыт для студента.', 'success');
+    showToast('��������� ��������. ���� ������ ��� ��������.', 'success');
+    launchConfetti();
+    persistState();
     render();
   }
 
@@ -1119,6 +1301,18 @@
       }
       if (e.target.closest('#btnImportDemo')) {
         applyImportDemo();
+        return;
+      }
+
+      const tourBtn = e.target.closest('#btnStartTour');
+      if (tourBtn) {
+        startTour();
+        return;
+      }
+      const tourChip = e.target.closest('[data-tour]');
+      if (tourChip) {
+        const step = tourChip.getAttribute('data-tour');
+        if (step) runTourStep(step);
         return;
       }
     });
@@ -1236,7 +1430,7 @@
   function render() {
     // always keep teacher label fresh
     const tLabel = $('#teacherTodayLabel');
-    if (tLabel) tLabel.textContent = 'Демо-режим';
+    if (tLabel) tLabel.textContent = 'Демо-день';
     renderStudentDebts();
     renderStudentPayment();
     renderTeacherSlots();
@@ -1245,6 +1439,8 @@
     renderManagerRecords();
     renderManagerImport();
     renderManagerResults();
+    renderDemoProgress();
+    persistState();
   }
 
   function plural(n, forms) {
@@ -1259,21 +1455,49 @@
   // ---------- init ----------
   function init() {
     bindEvents();
+    const saved = loadPersistedState();
+
     // initial role/screen from markup
     const activeRoleBtn = $('[data-role-btn].is-active');
-    const initialRole = (activeRoleBtn && activeRoleBtn.getAttribute('data-role-btn')) || document.body.getAttribute('data-role') || 'student';
+    const initialRole = (saved && saved.role) || (activeRoleBtn && activeRoleBtn.getAttribute('data-role-btn')) || document.body.getAttribute('data-role') || 'student';
     state.role = initialRole;
+
+    if (saved) {
+      if (Array.isArray(saved.debts)) state.debts = saved.debts;
+      if (Array.isArray(saved.schedules)) state.schedules = saved.schedules;
+      if (Array.isArray(saved.bookings)) state.bookings = saved.bookings;
+      if (Array.isArray(saved.importRows)) state.importRows = saved.importRows;
+      if (typeof saved.importApplied === 'boolean') state.importApplied = saved.importApplied;
+      if (Number.isFinite(saved.nextRefSeq)) state.nextRefSeq = saved.nextRefSeq;
+      if (Number.isFinite(saved.nextBookingSeq)) state.nextBookingSeq = saved.nextBookingSeq;
+      if (Number.isFinite(saved.nextSlotSeq)) state.nextSlotSeq = saved.nextSlotSeq;
+      if (saved.selectedBookingId != null) state.selectedBookingId = saved.selectedBookingId;
+      if (saved.selectedTeacherId != null) state.selectedTeacherId = saved.selectedTeacherId;
+      if (saved.selectedTeacherSlotId != null) state.selectedTeacherSlotId = saved.selectedTeacherSlotId;
+      if (saved.selectedDebtId != null) state.selectedDebtId = saved.selectedDebtId;
+    }
+
     // default selected debt
     const firstDebt = state.debts.find(d => d.studentId === state.currentStudent.id && d.isDebt);
-    state.selectedDebtId = firstDebt ? firstDebt.id : (state.debts[0] && state.debts[0].id);
+    if (state.selectedDebtId == null) {
+      state.selectedDebtId = firstDebt ? firstDebt.id : (state.debts[0] && state.debts[0].id);
+    } else {
+      const exists = state.debts.some((d) => String(d.id) === String(state.selectedDebtId));
+      if (!exists) state.selectedDebtId = firstDebt ? firstDebt.id : (state.debts[0] && state.debts[0].id);
+    }
     // pick a teacher
-    state.selectedTeacherId = state.teachers[0] ? state.teachers[0].id : null;
+    if (state.selectedTeacherId == null || !state.teachers.some((t) => String(t.id) === String(state.selectedTeacherId))) {
+      state.selectedTeacherId = state.teachers[0] ? state.teachers[0].id : null;
+    }
     // preselect latest student booking
-    const latest = getLatestBookingForStudent();
-    state.selectedBookingId = latest ? latest.id : null;
+    if (state.selectedBookingId == null || !state.bookings.some((b) => String(b.id) === String(state.selectedBookingId))) {
+      const latest = getLatestBookingForStudent();
+      state.selectedBookingId = latest ? latest.id : null;
+    }
 
     // set role (also sets screen + renders)
-    setRole(initialRole, { screen: roleMeta[initialRole]?.defaultScreen || 'student-debts' });
+    const initialScreen = (saved && saved.screen) || roleMeta[initialRole]?.defaultScreen || 'student-debts';
+    setRole(initialRole, { screen: initialScreen });
   }
 
   if (document.readyState === 'loading') {
